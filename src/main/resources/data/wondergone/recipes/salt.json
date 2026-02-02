@@ -1,0 +1,9 @@
+{
+    "type": "minecraft:smelting",
+    "ingredient": {
+        "item": "minecraft:water_bucket"
+    },
+    "result": "wondergone:salt",
+    "experience": 0.5,
+    "cookingtime": 200
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "wondergone:item/coin_pouch_overlay",
+    "layer1": "wondergone:item/coin_pouch"
+  }
+}

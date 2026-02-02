@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "wondergone:item/loafcakeslice/loaf_cake_pink"
+  }
+}

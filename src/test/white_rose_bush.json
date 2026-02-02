@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "wondergone:white_rose_bush_item",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "half": "lower"
+              }
+            }
+          ],
+          "name": "wondergone:white_rose_bush_item"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "wondergone:blocks/white_rose_bush"
+}

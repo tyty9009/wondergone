@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "wondergone:item/berrycake/berry_cake_green"
+  }
+}

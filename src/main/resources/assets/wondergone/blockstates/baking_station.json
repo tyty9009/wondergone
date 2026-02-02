@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "wondergone:block/baking_station" },
+    "facing=south": { "model": "wondergone:block/baking_station", "y": 180 },
+    "facing=east": { "model": "wondergone:block/baking_station", "y": 90 },
+    "facing=west": { "model": "wondergone:block/baking_station", "y": 270 }
+  }
+}
