@@ -25,9 +25,12 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
 import net.tyty9009.wondergone.Wondergone;
+import net.tyty9009.wondergone.recipe.BakingStationRecipe;
 import net.tyty9009.wondergone.screen.BakingStationMenu;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.Optional;
 
 import static net.tyty9009.wondergone.block.entity.ModBlockEntities.BAKING_STATION_BE;
 
@@ -138,7 +141,7 @@ public class BakingStationBlockEntity extends BlockEntity implements MenuProvide
             setChanged(pLevel, pPos, pState);
 
             if(hasProgressFinished()){
-                craftItem();
+                craftItem(pLevel);
                 resetProgress();
             }
         }else  {
@@ -150,9 +153,19 @@ public class BakingStationBlockEntity extends BlockEntity implements MenuProvide
         progress = 0;
     }
 
-    private void craftItem() {
-        ItemStack result = new ItemStack(Wondergone.BERRY_CAKE_LIGHT_GRAY.get(), 1);
+    private void craftItem(Level plevel) {
+        Optional<BakingStationRecipe> recipe = getCurrentRecipe();
+        ItemStack result = recipe.get().getResultItem(null);
+
+        this.itemHandler.extractItem(INPUT_SLOT_1, 1, false);
+        this.itemHandler.extractItem(INPUT_SLOT_2, 1, false);
+        this.itemHandler.extractItem(INPUT_SLOT_3, 1, false);
+        this.itemHandler.extractItem(INPUT_SLOT_4, 1, false);
         this.itemHandler.extractItem(INPUT_SLOT_5, 1, false);
+        this.itemHandler.extractItem(INPUT_SLOT_6, 1, false);
+        this.itemHandler.extractItem(INPUT_SLOT_7, 1, false);
+        this.itemHandler.extractItem(INPUT_SLOT_8, 1, false);
+        this.itemHandler.extractItem(INPUT_SLOT_9, 1, false);
 
         this.itemHandler.setStackInSlot(OUTPUT_SLOT, new ItemStack(result.getItem(),
                 this.itemHandler.getStackInSlot(OUTPUT_SLOT).getCount() + result.getCount()));
@@ -167,11 +180,21 @@ public class BakingStationBlockEntity extends BlockEntity implements MenuProvide
     }
 
     private boolean hasRecipe() {
-        boolean hasCraftingItem = this.itemHandler.getStackInSlot(INPUT_SLOT_5).getItem() == Items.SWEET_BERRIES;
+        Optional<BakingStationRecipe> recipe = getCurrentRecipe();
+        if (recipe.isEmpty()) {
+            return false;
+        }
+        ItemStack result = recipe.get().getResultItem(null);
+        return  canInsertAmountIntoOutputSlot(result.getCount()) && canInsertItemIntoOutputSlot(result.getItem());
+    }
 
-        ItemStack result = new ItemStack(Wondergone.BERRY_CAKE_LIGHT_GRAY.get());
-        return hasCraftingItem && canInsertAmountIntoOutputSlot(result.getCount()) && canInsertItemIntoOutputSlot(result.getItem());
+    private Optional<BakingStationRecipe> getCurrentRecipe() {
+        SimpleContainer inventory = new SimpleContainer(this.itemHandler.getSlots());
+        for(int i = 0; i < itemHandler.getSlots(); i++){
+            inventory.setItem(i,this.itemHandler.getStackInSlot(i));
+        }
 
+        return this.level.getRecipeManager().getRecipeFor(BakingStationRecipe.Type.INSTANCE, inventory, level);
     }
 
     private boolean canInsertItemIntoOutputSlot(Item item) {

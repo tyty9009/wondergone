@@ -1,0 +1,11 @@
+{
+  "type": "wondergone:baking_station",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_pickaxe"
+    }
+  ],
+  "output": {
+    "item": "wondergone:tea_coin_silver"
+  }
+}

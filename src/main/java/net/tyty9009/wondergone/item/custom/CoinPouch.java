@@ -34,6 +34,12 @@ public class CoinPouch extends BundleItem implements DyeableLeatherItem {
     private static final int BUNDLE_IN_BUNDLE_WEIGHT = 4;
     private static final int BAR_COLOR = Mth.color(0.4F, 0.4F, 1.0F);
 
+    @Override
+    public int getColor(ItemStack pStack) {
+        CompoundTag $$1 = pStack.getTagElement("display");
+        return  $$1 != null && $$1.contains("color", 99) ? $$1.getInt("color") : 13531976;
+    }
+
     public CoinPouch(Properties pProperties) {
         super(pProperties);
 

@@ -18,7 +18,22 @@ public class ModLanguageProvider extends LanguageProvider {
 
 
         this.addItem(COIN_POUCH, "Coin Pouch");
-        this.addBlock(BAKING_STATION, "Banking Station");
+        this.addItem(ROSE_CANE, "Rose Cane");
+        this.addItem(WONDER_ESSENCE, "Wonder Essence");
+        this.addItem(WARRENS_WATCH, "Pocket Watch");
+        this.addItem(BASE_WATCH, "Pocket Watch");
+        this.addItem(BRUSH_WATCH, "Pocket Watch");
+        this.addItem(BADMANS_WATCH, "Pocket Watch");
+        this.addItem(PLATE, "Plate");
+        this.addItem(BUTTER, "Butter");
+        this.addItem(SALT, "Salt");
+        this.addItem(COCOA_POWDER, "Cocoa Powder");
+        this.addItem(INVISIBLE_FEATHER, "Feather");
+
+        this.addBlock(BAKING_STATION, "Baking Station");
+        this.addBlock(BLOODY_ROSE_BUSH, "Bloody Rose Bush");
+        this.addBlock(WHITE_ROSE_BUSH, "White Rose Bush");
+
 
         this.addItem(CHESH_COIN, "Chesh Coin");
         this.addItem(PRISMATIC_COIN, "Prismatic Coin");

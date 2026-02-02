@@ -31,6 +31,8 @@ import net.tyty9009.wondergone.block.custom.BakingStation;
 import net.tyty9009.wondergone.block.entity.ModBlockEntities;
 import net.tyty9009.wondergone.item.ModFoods;
 import net.tyty9009.wondergone.item.custom.CoinPouch;
+import net.tyty9009.wondergone.item.custom.WonderEssence;
+import net.tyty9009.wondergone.recipe.ModRecipes;
 import net.tyty9009.wondergone.screen.BakingStationScreen;
 import net.tyty9009.wondergone.screen.ModMenuTypes;
 import org.slf4j.Logger;
@@ -54,17 +56,28 @@ public class Wondergone {
     public static final RegistryObject<Block> WHITE_ROSE_BUSH = BLOCKS.register("white_rose_bush", () -> new TallFlowerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.DESTROY)));
     public static final RegistryObject<Block> BLOODY_ROSE_BUSH = BLOCKS.register("bloody_rose_bush", () -> new TallFlowerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.DESTROY)));
 
-    public static final RegistryObject<Block> BAKING_STATION = BLOCKS.register("baking_station", () -> new BakingStation(BlockBehaviour.Properties.copy(Blocks.BARREL).noCollission()));
+    public static final RegistryObject<Block> BAKING_STATION = BLOCKS.register("baking_station", () -> new BakingStation(BlockBehaviour.Properties.copy(Blocks.BARREL).noOcclusion()));
 
 
 
 
     public static final RegistryObject<Item> COIN_POUCH = ITEMS.register("coin_pouch", () -> new CoinPouch(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> WONDER_ESSENCE = ITEMS.register("wonder_essence", () -> new WonderEssence(new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> ROSE_CANE = ITEMS.register("rose_cane", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> WARRENS_WATCH = ITEMS.register("warrens_watch", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> BASE_WATCH = ITEMS.register("base_watch", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> BRUSH_WATCH = ITEMS.register("brush_watch", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> BADMANS_WATCH = ITEMS.register("badmans_watch", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> PLATE = ITEMS.register("plate", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> BUTTER = ITEMS.register("butter", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> SALT = ITEMS.register("salt", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> COCOA_POWDER = ITEMS.register("cocoa_powder", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> INVISIBLE_FEATHER = ITEMS.register("invisible_feather", () -> new Item(new Item.Properties()));
 
 
-    public static final RegistryObject<Item> WHITE_ROSE_BUSH_ITEM = ITEMS.register("white_rose_bush_item", () -> new BlockItem(WHITE_ROSE_BUSH.get(), new Item.Properties()));
-    public static final RegistryObject<Item> BLOODY_ROSE_BUSH_ITEM = ITEMS.register("bloody_rose_bush_item", () -> new BlockItem(BLOODY_ROSE_BUSH.get(), new Item.Properties()));
-    public static final RegistryObject<Item> BAKING_STATION_ITEM = ITEMS.register("baking_station_item", () -> new BlockItem(BAKING_STATION.get(), new Item.Properties()));
+    public static final RegistryObject<Item> WHITE_ROSE_BUSH_ITEM = ITEMS.register("white_rose_bush", () -> new BlockItem(WHITE_ROSE_BUSH.get(), new Item.Properties()));
+    public static final RegistryObject<Item> BLOODY_ROSE_BUSH_ITEM = ITEMS.register("bloody_rose_bush", () -> new BlockItem(BLOODY_ROSE_BUSH.get(), new Item.Properties()));
+    public static final RegistryObject<Item> BAKING_STATION_ITEM = ITEMS.register("baking_station", () -> new BlockItem(BAKING_STATION.get(), new Item.Properties()));
 
 
 
@@ -314,7 +327,19 @@ public class Wondergone {
         output.accept(BLOODY_ROSE_BUSH_ITEM.get());
 
         output.accept(COIN_POUCH.get());
-        output.accept(BAKING_STATION.get());
+        output.accept(BAKING_STATION_ITEM.get());
+        output.accept(ROSE_CANE.get());
+        output.accept(WONDER_ESSENCE.get());
+
+
+        output.accept(WARRENS_WATCH.get());
+        output.accept(BASE_WATCH.get());
+        output.accept(BRUSH_WATCH.get());
+        output.accept(BADMANS_WATCH.get());
+        output.accept(PLATE.get());
+        output.accept(BUTTER.get());
+        output.accept(SALT.get());
+        output.accept(COCOA_POWDER.get());
 
         output.accept(CHESH_COIN.get());
         output.accept(PRISMATIC_COIN.get());
@@ -562,6 +587,7 @@ public class Wondergone {
         BLOCKS.register(modEventBus);
         ModBlockEntities.register(modEventBus);
         ModMenuTypes.register(modEventBus);
+        ModRecipes.register(modEventBus);
         // Register the Deferred Register to the mod event bus so items get registered
         ITEMS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so tabs get registered
@@ -612,6 +638,8 @@ public class Wondergone {
             // Some client setup code
             LOGGER.info("HELLO FROM CLIENT SETUP");
             LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
+
+
 
             MenuScreens.register(ModMenuTypes.BAKING_STATION_MENU.get(), BakingStationScreen::new);
         }

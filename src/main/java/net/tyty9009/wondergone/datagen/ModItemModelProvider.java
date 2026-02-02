@@ -39,7 +39,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleItem(Wondergone.TEA_COIN_GOLD,"coins");
         simpleItem(Wondergone.TEA_COIN_PLATINUM,"coins");
 
-
         simpleItem(Wondergone.HAZELNUT_CAKE_WHITE,"hazelnutcake");
         simpleItem(Wondergone.HAZELNUT_CAKE_ORANGE,"hazelnutcake");
         simpleItem(Wondergone.HAZELNUT_CAKE_MAGENTA, "hazelnutcake");
@@ -248,6 +247,19 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleItem(Wondergone.PANCAKES_CHOCOLATE, "pancakes");
         simpleItem(Wondergone.PANCAKES_MATCHA, "pancakes");
         simpleItem(Wondergone.PANCAKES_STRAWBERRY, "pancakes");
+
+
+        simpleItem(Wondergone.WONDER_ESSENCE, "items");
+        simpleItem(Wondergone.WARRENS_WATCH, "items");
+        simpleItem(Wondergone.BASE_WATCH, "items");
+        simpleItem(Wondergone.BRUSH_WATCH, "items");
+        simpleItem(Wondergone.BADMANS_WATCH, "items");
+        simpleItem(Wondergone.PLATE, "items");
+        simpleItem(Wondergone.BUTTER, "items");
+        simpleItem(Wondergone.SALT, "items");
+        simpleItem(Wondergone.COCOA_POWDER, "items");
+        simpleItem(Wondergone.INVISIBLE_FEATHER, "items");
+
 
     }
 

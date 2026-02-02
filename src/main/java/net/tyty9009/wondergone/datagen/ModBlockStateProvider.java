@@ -25,36 +25,19 @@ public class ModBlockStateProvider extends BlockStateProvider{
 
     @Override
     protected void registerStatesAndModels() {
-        simpleBlockWithItem(Wondergone.BAKING_STATION.get(),
-                new ModelFile.UncheckedModelFile(modLoc("block/baking_station")));
-//        blockWithItem(Wondergone.WHITE_ROSE_BUSH);
-//        makeCustomflowerBlock(Wondergone.WHITE_ROSE_BUSH.get(), "white_rose_bush_bottom","white_rose_bush_top");
-//        makeCustomflowerBlock(Wondergone.BLOODY_ROSE_BUSH.get(), "bloody_rose_bush_bottom","bloody_rose_bush_top");
+//        simpleBlock(Wondergone.BAKING_STATION.get(),
+//                new ModelFile.UncheckedModelFile(modLoc("block/baking_station")));
+
+
 
     }
+
+
 
     private void blockWithItem(RegistryObject<Block> blockRegistryObject) {
         simpleBlockWithItem(blockRegistryObject.get(), cubeAll(blockRegistryObject.get()));
     }
-    public void makeCustomflowerBlock(Block block, String lowerModelName, String upperModelName) {
-        Function<BlockState, ConfiguredModel[]> function = state -> customflowerStates(state, block, lowerModelName, upperModelName);
 
-        getVariantBuilder(block).forAllStates(function);
-    }
-    private ConfiguredModel[] customflowerStates(BlockState state, Block block, String lowerModelName, String upperModelName) {
-        DoubleBlockHalf blockHalf = state.getValue(TallFlowerBlock.HALF);
-        List<ConfiguredModel> models = new ArrayList<>();
-
-        if (blockHalf == DoubleBlockHalf.LOWER) {
-            models.add(new ConfiguredModel(models().cross(lowerModelName,
-                    new ResourceLocation(MODID, "block/" + lowerModelName)).renderType("cutout")));
-        } else if (blockHalf == DoubleBlockHalf.UPPER) {
-            models.add(new ConfiguredModel(models().cross(upperModelName,
-                    new ResourceLocation(MODID, "block/" + upperModelName)).renderType("cutout")));
-        }
-
-        return models.toArray(new ConfiguredModel[0]);
-    }
 
 
 }

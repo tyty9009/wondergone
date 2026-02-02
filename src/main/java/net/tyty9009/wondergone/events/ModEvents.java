@@ -43,10 +43,11 @@ public class ModEvents {
                                     ? pos.above()
                                     : pos.below();
 
-                            BlockState bloodyRoseBushBottom = Wondergone.BLOODY_ROSE_BUSH.get().defaultBlockState()
-                                    .setValue(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER);
                             BlockState bloodyRoseBushTop = Wondergone.BLOODY_ROSE_BUSH.get().defaultBlockState()
                                     .setValue(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER);
+                            BlockState bloodyRoseBushBottom = Wondergone.BLOODY_ROSE_BUSH.get().defaultBlockState()
+                                    .setValue(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER);
+
                             level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
                             if (level.getBlockState(otherHalfPos).is(Blocks.AIR)){
                                 level.setBlock(pos, bloodyRoseBushBottom, 3);
@@ -64,6 +65,7 @@ public class ModEvents {
         }
     }
 
+
     @Mod.EventBusSubscriber(modid = Wondergone.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static class ClientEvents {
         @SubscribeEvent
@@ -72,4 +74,5 @@ public class ModEvents {
         }
 
     }
+
 }
