@@ -4,6 +4,10 @@
 *.iml
 *.ipr
 *.iws
+run/
+.gradle/
+build/
+gradle-app.setting
 
 # IntelliJ
 out/
@@ -30,6 +34,11 @@ atlassian-ide-plugin.xml
 *.zip
 *.tar.gz
 *.rar
+# CDT-specific
+.cproject
+
+# PDT-specific
+.buildpath
 
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
@@ -117,3 +126,5 @@ runs/
 
 # Avoid ignoring Gradle wrapper jar file (.jar files are usually ignored)
 !gradle-wrapper.jar
+/src/test/
+/src/generated/
